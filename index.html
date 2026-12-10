@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#6d28d9">
+  <title>Quiz Vui Live</title>
+  <style>
+    :root{--ink:#172033;--muted:#667085;--card:#fff;--line:#e7e9f2;--violet:#6d28d9;--violet2:#8b5cf6;--green:#16a34a;--red:#dc2626;--yellow:#f59e0b;--blue:#2563eb;--shadow:0 20px 60px rgba(31,41,55,.15)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,ui-rounded,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#fef3c7 0 12%,transparent 30%),radial-gradient(circle at 90% 20%,#ddd6fe 0 12%,transparent 30%),linear-gradient(135deg,#f5f3ff,#eff6ff 50%,#ecfdf5)}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{width:min(1120px,calc(100% - 24px));margin:auto;padding:24px 0 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:clamp(22px,4vw,32px)}.logo{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,var(--violet),#ec4899);color:#fff;box-shadow:0 12px 30px rgba(109,40,217,.3)}.status{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:750}.dot{width:9px;height:9px;border-radius:50%;background:#94a3b8}.dot.ok{background:#22c55e;box-shadow:0 0 0 5px #dcfce7}
+    .card{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.8);border-radius:24px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow);backdrop-filter:blur(12px)}.grid{display:grid;gap:18px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.hide{display:none!important}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(30px,6vw,54px);line-height:1.02;margin-bottom:12px}h2{font-size:clamp(22px,3.5vw,30px)}.lead{color:var(--muted);font-size:17px;line-height:1.6}.label{display:block;font-weight:800;font-size:14px;margin:14px 0 7px}.input{width:100%;border:2px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;background:#fff}.input:focus{border-color:var(--violet2);box-shadow:0 0 0 4px #ede9fe}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.btn{border:0;border-radius:14px;padding:12px 17px;font-weight:850;background:#eef2ff;color:#3730a3}.btn:hover{transform:translateY(-1px)}.primary{background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;box-shadow:0 10px 24px rgba(109,40,217,.25)}.success{background:var(--green);color:#fff}.danger{background:#fee2e2;color:#991b1b}.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}.big{padding:16px 22px;font-size:18px}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:7px 11px;background:#f1f5f9;font-weight:800;font-size:13px}.note{border-left:4px solid var(--yellow);background:#fffbeb;padding:12px 14px;border-radius:12px;color:#78350f;font-size:14px;line-height:1.5}.error{background:#fef2f2;color:#991b1b;border:1px solid #fecaca;padding:11px 13px;border-radius:12px;margin-top:12px}.okbox{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;padding:11px 13px;border-radius:12px;margin-top:12px}.roomcode{font-size:clamp(38px,8vw,72px);font-weight:950;letter-spacing:.12em;color:var(--violet);line-height:1}.muted{color:var(--muted)}.tiny{font-size:12px}.center{text-align:center}.split{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.question-list{display:grid;gap:10px;margin-top:14px}.qrow{display:grid;grid-template-columns:1fr auto;gap:10px;border:1px solid var(--line);border-radius:16px;padding:13px;background:#fff}.qtitle{font-weight:850}.qmeta{color:var(--muted);font-size:13px;margin-top:5px}.iconbtn{border:0;background:#f8fafc;border-radius:10px;padding:8px}.answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.answer{min-height:82px;border:0;border-radius:18px;padding:16px;color:#fff;font-weight:900;font-size:17px;box-shadow:0 10px 22px rgba(31,41,55,.12)}.answer:nth-child(1){background:#e11d48}.answer:nth-child(2){background:#2563eb}.answer:nth-child(3){background:#d97706}.answer:nth-child(4){background:#16a34a}.answer.selected{outline:5px solid #111827;transform:scale(.98)}.answer:disabled{opacity:.72}.timer{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#111827,#334155);color:#fff;font-size:26px;font-weight:950}.progress{height:10px;border-radius:99px;background:#e5e7eb;overflow:hidden;margin:14px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444);transition:width .3s}.players{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.player{background:#f5f3ff;color:#5b21b6;border:1px solid #ddd6fe;padding:9px 12px;border-radius:99px;font-weight:800}.leader{width:100%;border-collapse:collapse}.leader td,.leader th{padding:12px;border-bottom:1px solid var(--line);text-align:left}.leader th:last-child,.leader td:last-child{text-align:right}.rank{font-size:20px}.hero{padding:clamp(28px,5vw,56px)}.hero h1 span{background:linear-gradient(135deg,var(--violet),#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}.confetti i{position:absolute;top:-20px;width:12px;height:18px;animation:fall 2.6s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
+    dialog{border:0;border-radius:22px;padding:0;width:min(680px,calc(100% - 24px));box-shadow:var(--shadow)}dialog::backdrop{background:rgba(15,23,42,.62)}.modal{padding:24px}.options-editor{display:grid;gap:9px}.optionline{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}.optionline input[type=radio]{width:20px;height:20px;accent-color:var(--green)}
+    @media(max-width:760px){.two,.three{grid-template-columns:1fr}.answer-grid{grid-template-columns:1fr}.top{align-items:flex-start}.status{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shell{padding-top:12px}.roomcode{letter-spacing:.07em}.qrow{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="confetti" id="confetti"></div>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><div class="logo">⚡</div><div>Quiz Vui Live</div></div>
+    <div class="status"><span id="statusDot" class="dot"></span><span id="statusText">Chưa kết nối Firebase</span></div>
+  </header>
+
+  <main id="setupView" class="card hero">
+    <div class="grid two">
+      <section>
+        <span class="pill">🌐 GitHub Pages + Firebase</span>
+        <h1 style="margin-top:16px">Học mà chơi,<br><span>vui hết cỡ!</span></h1>
+        <p class="lead">Một file HTML duy nhất. Nhập đường dẫn Realtime Database để tạo phòng hoặc tham gia ngay.</p>
+        <div class="note"><b>Lưu ý:</b> ứng dụng không lưu Firebase URL, câu hỏi hay phiên chơi vào localStorage, sessionStorage hoặc IndexedDB.</div>
+      </section>
+      <section>
+        <label class="label" for="dbUrl">Link Firebase Realtime Database</label>
+        <input id="dbUrl" class="input" placeholder="https://ten-du-an-default-rtdb.asia-southeast1.firebasedatabase.app" autocomplete="off" spellcheck="false">
+        <div class="tiny muted" style="margin-top:7px">Dán URL trong Firebase Console → Realtime Database.</div>
+        <div class="actions"><button id="connectBtn" class="btn primary big">Kết nối Firebase</button></div>
+        <div id="setupMessage"></div>
+      </section>
+    </div>
+  </main>
+
+  <main id="lobbyView" class="grid two hide">
+    <section class="card">
+      <span class="pill">🎤 Người dẫn</span>
+      <h2 style="margin-top:14px">Tạo phòng mới</h2>
+      <p class="muted">Tạo bộ câu hỏi trực tiếp trên Firebase, sau đó bắt đầu trò chơi.</p>
+      <button id="createRoomBtn" class="btn primary big">Tạo phòng</button>
+    </section>
+    <section class="card">
+      <span class="pill">🎮 Người chơi</span>
+      <h2 style="margin-top:14px">Tham gia phòng</h2>
+      <label class="label" for="joinCode">Mã phòng</label>
+      <input id="joinCode" class="input" inputmode="numeric" maxlength="6" placeholder="123456">
+      <label class="label" for="nickname">Biệt danh</label>
+      <input id="nickname" class="input" maxlength="24" placeholder="Tên của bạn">
+      <button id="joinBtn" class="btn success big" style="margin-top:14px">Vào chơi</button>
+      <div id="joinMessage"></div>
+    </section>
+  </main>
+
+  <main id="hostView" class="grid hide">
+    <section class="card center">
+      <div class="split"><span class="pill">🎤 Bảng điều khiển</span><button id="exitHostBtn" class="btn ghost">Thoát</button></div>
+      <p class="muted" style="margin:16px 0 6px">Mã phòng</p><div id="hostRoomCode" class="roomcode">------</div>
+      <div class="actions" style="justify-content:center"><button id="copyJoinBtn" class="btn">🔗 Sao chép link tham gia</button><button id="copyCodeBtn" class="btn ghost">📋 Sao chép mã</button></div>
+      <div id="copyMessage"></div>
+      <div id="hostPlayers" class="players" style="justify-content:center"></div>
+    </section>
+    <section id="editorCard" class="card">
+      <div class="split"><div><h2 style="margin-bottom:4px">Bộ câu hỏi</h2><div id="questionCount" class="muted">0 câu</div></div><button id="addQuestionBtn" class="btn primary">+ Thêm câu hỏi</button></div>
+      <div id="questionList" class="question-list"></div>
+      <div class="actions"><button id="startGameBtn" class="btn success big">Bắt đầu</button><button id="deleteRoomBtn" class="btn danger">Xóa phòng</button></div>
+      <div id="hostMessage"></div>
+    </section>
+    <section id="hostGameCard" class="card hide">
+      <div class="split"><div><span id="hostProgressText" class="pill">Câu 1/1</span><h2 id="hostQuestionText" style="margin-top:14px">Câu hỏi</h2></div><div id="hostTimer" class="timer">20</div></div>
+      <div id="hostAnswers" class="answer-grid"></div>
+      <div class="progress"><div id="hostBar" class="bar"></div></div>
+      <div class="split"><span id="answerCount" class="muted">0 câu trả lời</span><button id="nextBtn" class="btn primary">Hiện đáp án</button></div>
+    </section>
+    <section id="hostLeaderboard" class="card hide"><h2>Bảng xếp hạng</h2><div id="hostLeaderTable"></div><div class="actions"><button id="continueBtn" class="btn primary big">Câu tiếp theo</button></div></section>
+  </main>
+
+  <main id="playerView" class="grid hide">
+    <section class="card center">
+      <div class="split"><span id="playerIdentity" class="pill">🎮 Người chơi</span><button id="exitPlayerBtn" class="btn ghost">Thoát</button></div>
+      <div id="playerWaiting"><h1 style="margin-top:28px">Đã vào phòng! 🎉</h1><p class="lead">Đợi người dẫn bắt đầu nhé…</p><div class="pill">Mã phòng: <b id="playerRoomCode"></b></div></div>
+      <div id="playerQuestion" class="hide">
+        <div class="split" style="margin-top:20px"><span id="playerProgressText" class="pill"></span><div id="playerTimer" class="timer">20</div></div>
+        <h2 id="playerQuestionText" style="margin-top:22px"></h2><div id="playerAnswers" class="answer-grid"></div><div class="progress"><div id="playerBar" class="bar"></div></div><p id="playerNotice" class="muted"></p>
+      </div>
+      <div id="playerResult" class="hide"><h1 id="resultEmoji" style="margin-top:25px">🎯</h1><h2 id="resultTitle"></h2><p id="resultDetail" class="lead"></p></div>
+      <div id="playerFinal" class="hide"><h1 style="margin-top:25px">🏆 Hoàn thành!</h1><div id="playerLeaderTable"></div></div>
+    </section>
+  </main>
+
+  <div class="footer">Quiz Vui Live • Dữ liệu trực tuyến trên Firebase Realtime Database</div>
+</div>
+
+<dialog id="questionDialog"><form method="dialog" class="modal" id="questionForm">
+  <div class="split"><h2 id="dialogTitle">Thêm câu hỏi</h2><button value="cancel" class="iconbtn" aria-label="Đóng">✕</button></div>
+  <input type="hidden" id="editQuestionId">
+  <label class="label" for="questionTextInput">Nội dung câu hỏi</label><textarea id="questionTextInput" class="input" rows="3" maxlength="240" required></textarea>
+  <label class="label">Các đáp án — chọn đáp án đúng</label>
+  <div class="options-editor">
+    <label class="optionline"><input type="radio" name="correct" value="0" checked><input class="input optionInput" maxlength="100" placeholder="Đáp án A" required></label>
+    <label class="optionline"><input type="radio" name="correct" value="1"><input class="input optionInput" maxlength="100" placeholder="Đáp án B" required></label>
+    <label class="optionline"><input type="radio" name="correct" value="2"><input class="input optionInput" maxlength="100" placeholder="Đáp án C" required></label>
+    <label class="optionline"><input type="radio" name="correct" value="3"><input class="input optionInput" maxlength="100" placeholder="Đáp án D" required></label>
+  </div>
+  <label class="label" for="questionSeconds">Thời gian trả lời</label><select id="questionSeconds" class="input"><option value="10">10 giây</option><option value="15">15 giây</option><option value="20" selected>20 giây</option><option value="30">30 giây</option><option value="45">45 giây</option><option value="60">60 giây</option></select>
+  <div class="actions"><button value="cancel" class="btn ghost">Hủy</button><button id="saveQuestionBtn" value="default" class="btn primary">Lưu lên Firebase</button></div>
+</form></dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const els={setup:$('#setupView'),lobby:$('#lobbyView'),host:$('#hostView'),player:$('#playerView'),statusDot:$('#statusDot'),statusText:$('#statusText'),dbUrl:$('#dbUrl'),setupMessage:$('#setupMessage'),joinMessage:$('#joinMessage'),hostMessage:$('#hostMessage'),copyMessage:$('#copyMessage')};
+let db=null, dbUrl='', roomCode='', role='', playerId='', playerName='', roomRef=null, roomListener=null, questions={}, lastRoom=null, timerHandle=null, shownQuestionKey='', hostAction='reveal';
+const params=new URLSearchParams(location.search);
+const preDb=params.get('db')||''; const preRoom=params.get('room')||'';
+els.dbUrl.value=preDb; $('#joinCode').value=preRoom.replace(/\D/g,'').slice(0,6);
+function show(view){[els.setup,els.lobby,els.host,els.player].forEach(x=>x.classList.add('hide'));view.classList.remove('hide')}
+function message(el,text,type='error'){el.innerHTML=text?`<div class="${type==='ok'?'okbox':'error'}">${escapeHtml(text)}</div>`:''}
+function escapeHtml(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function normalizeDbUrl(v){v=v.trim().replace(/\/+$/,'');if(!/^https:\/\/[a-z0-9-]+(?:-default-rtdb)?(?:\.[a-z0-9-]+)*\.(?:firebaseio\.com|firebasedatabase\.app)$/i.test(v))throw new Error('Link không đúng dạng Firebase Realtime Database.');return v}
+async function connectFirebase(){
+  try{message(els.setupMessage,'');if(!window.firebase)throw new Error('Không tải được Firebase SDK. Hãy kiểm tra Internet.');dbUrl=normalizeDbUrl(els.dbUrl.value);if(firebase.apps.length)await Promise.all(firebase.apps.map(a=>a.delete()));firebase.initializeApp({databaseURL:dbUrl});db=firebase.database();await db.ref('.info/connected').once('value');els.statusDot.classList.add('ok');els.statusText.textContent='Đã kết nối Firebase';show(els.lobby);if(preRoom)$('#nickname').focus();else $('#createRoomBtn').focus()}catch(e){message(els.setupMessage,e.message||'Không thể kết nối Firebase.')}}
+$('#connectBtn').onclick=connectFirebase;
+if(preDb)connectFirebase();
+function randomCode(){return String(Math.floor(100000+Math.random()*900000))}
+function randomId(prefix='id'){return prefix+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,9)}
+function currentBase(){return location.href.split('?')[0].split('#')[0]}
+async function createRoom(){
+  try{let code;for(let i=0;i<8;i++){code=randomCode();if(!(await db.ref('rooms/'+code).once('value')).exists())break}roomCode=code;role='host';const now=firebase.database.ServerValue.TIMESTAMP;await db.ref('rooms/'+code).set({createdAt:now,status:'lobby',currentIndex:-1,reveal:false});listenRoom();$('#hostRoomCode').textContent=code;show(els.host);renderQuestions();}catch(e){message(els.hostMessage,e.message)}}
+$('#createRoomBtn').onclick=createRoom;
+async function joinRoom(){
+ try{message(els.joinMessage,'');const code=$('#joinCode').value.replace(/\D/g,'').slice(0,6),name=$('#nickname').value.trim();if(code.length!==6)throw new Error('Mã phòng phải có 6 số.');if(!name)throw new Error('Anh/chị hãy nhập biệt danh.');const snap=await db.ref('rooms/'+code).once('value');if(!snap.exists())throw new Error('Không tìm thấy phòng này.');roomCode=code;role='player';playerId=randomId('p');playerName=name;await db.ref(`rooms/${code}/players/${playerId}`).set({name,score:0,joinedAt:firebase.database.ServerValue.TIMESTAMP});roomCode=code;$('#playerRoomCode').textContent=code;$('#playerIdentity').textContent='🎮 '+name;show(els.player);listenRoom();}
+ catch(e){message(els.joinMessage,e.message)}}
+$('#joinBtn').onclick=joinRoom;
+function listenRoom(){if(roomListener&&roomRef)roomRef.off('value',roomListener);roomRef=db.ref('rooms/'+roomCode);roomListener=roomRef.on('value',snap=>{if(!snap.exists()){alert('Phòng đã đóng.');exitToLobby();return}lastRoom=snap.val();questions=lastRoom.questions||{};if(role==='host')renderHost(lastRoom);else renderPlayer(lastRoom)});}
+function sortedQuestions(){return Object.entries(questions).sort((a,b)=>(a[1].order??0)-(b[1].order??0))}
+function renderQuestions(){const list=sortedQuestions();$('#questionCount').textContent=list.length+' câu';$('#questionList').innerHTML=list.length?list.map(([id,q],i)=>`<div class="qrow"><div><div class="qtitle">${i+1}. ${escapeHtml(q.text)}</div><div class="qmeta">${q.seconds||20} giây • Đáp án đúng: ${String.fromCharCode(65+(q.correct||0))}</div></div><div><button class="iconbtn editQ" data-id="${id}" title="Sửa">✏️</button><button class="iconbtn delQ" data-id="${id}" title="Xóa">🗑️</button></div></div>`).join(''):'<div class="note">Chưa có câu hỏi. Bấm “Thêm câu hỏi” để bắt đầu.</div>';$$('.editQ').forEach(b=>b.onclick=()=>openQuestion(b.dataset.id));$$('.delQ').forEach(b=>b.onclick=()=>deleteQuestion(b.dataset.id));}
+function renderHost(r){const players=r.players||{};$('#hostPlayers').innerHTML=Object.values(players).map(p=>`<span class="player">👤 ${escapeHtml(p.name)} • ${p.score||0}</span>`).join('')||'<span class="muted">Chưa có người chơi</span>';if(r.status==='lobby'){ $('#editorCard').classList.remove('hide');$('#hostGameCard').classList.add('hide');$('#hostLeaderboard').classList.add('hide');renderQuestions();return}if(r.status==='question'){renderHostQuestion(r);return}if(r.status==='leaderboard'){showLeaderboard(r,false);return}if(r.status==='finished'){showLeaderboard(r,true)}}
+function getCurrentQuestion(r){return sortedQuestions()[r.currentIndex]?.[1]||null}
+function renderHostQuestion(r){$('#editorCard').classList.add('hide');$('#hostLeaderboard').classList.add('hide');$('#hostGameCard').classList.remove('hide');const q=getCurrentQuestion(r);if(!q)return;$('#hostProgressText').textContent=`Câu ${r.currentIndex+1}/${sortedQuestions().length}`;$('#hostQuestionText').textContent=q.text;$('#hostAnswers').innerHTML=q.options.map((x,i)=>`<div class="answer" style="${r.reveal&&i===q.correct?'outline:6px solid #111827':''}">${String.fromCharCode(65+i)}. ${escapeHtml(x)}</div>`).join('');const answers=r.answers?.[q.id]||{};$('#answerCount').textContent=Object.keys(answers).length+'/'+Object.keys(r.players||{}).length+' câu trả lời';hostAction=r.reveal?'leaderboard':'reveal';$('#nextBtn').textContent=r.reveal?'Xem bảng xếp hạng':'Hiện đáp án';runTimer(r,q,'host')}
+function runTimer(r,q,who){clearInterval(timerHandle);const timer=$('#'+who+'Timer'),bar=$('#'+who+'Bar');const tick=()=>{const elapsed=Math.max(0,Date.now()-(r.questionStartedAt||Date.now())),left=Math.max(0,Math.ceil((q.seconds*1000-elapsed)/1000));timer.textContent=left;bar.style.width=Math.min(100,(elapsed/(q.seconds*1000))*100)+'%';if(left<=0){clearInterval(timerHandle);if(role==='host'&&!r.reveal)revealAnswer();}};tick();timerHandle=setInterval(tick,250)}
+function renderPlayer(r){if(r.status==='lobby'){playerSections('waiting');return}if(r.status==='question'){const q=getCurrentQuestion(r);if(!q)return;playerSections(r.reveal?'result':'question');if(r.reveal){showPlayerResult(r,q);return}$('#playerProgressText').textContent=`Câu ${r.currentIndex+1}/${sortedQuestions().length}`;$('#playerQuestionText').textContent=q.text;const mine=r.answers?.[q.id]?.[playerId];$('#playerAnswers').innerHTML=q.options.map((x,i)=>`<button class="answer ${mine?.choice===i?'selected':''}" data-choice="${i}" ${mine?'disabled':''}>${String.fromCharCode(65+i)}. ${escapeHtml(x)}</button>`).join('');$$('#playerAnswers .answer').forEach(b=>b.onclick=()=>submitAnswer(q,Number(b.dataset.choice)));$('#playerNotice').textContent=mine?'Đã khóa câu trả lời!':'Chọn đáp án nhanh và chính xác.';runTimer(r,q,'player');shownQuestionKey=q.id;return}if(r.status==='leaderboard'){playerSections('result');const q=getCurrentQuestion(r);showPlayerResult(r,q);return}if(r.status==='finished'){playerSections('final');$('#playerLeaderTable').innerHTML=leaderTable(r.players||{});confetti()}}
+function playerSections(which){['Waiting','Question','Result','Final'].forEach(x=>$('#player'+x).classList.toggle('hide',x.toLowerCase()!==which))}
+async function submitAnswer(q,choice){try{const answerRef=db.ref(`rooms/${roomCode}/answers/${q.id}/${playerId}`);if((await answerRef.once('value')).exists())return;const elapsed=Math.max(0,Date.now()-(lastRoom.questionStartedAt||Date.now()));await answerRef.set({choice,elapsed,at:firebase.database.ServerValue.TIMESTAMP});$('#playerNotice').textContent='Đã gửi câu trả lời!';$$('#playerAnswers .answer').forEach((b,i)=>{b.disabled=true;b.classList.toggle('selected',i===choice)})}catch(e){$('#playerNotice').textContent='Không gửi được: '+e.message}}
+function showPlayerResult(r,q){clearInterval(timerHandle);const mine=r.answers?.[q.id]?.[playerId],correct=mine&&mine.choice===q.correct;$('#resultEmoji').textContent=correct?'🎉':'💪';$('#resultTitle').textContent=correct?'Chính xác!':'Chưa đúng rồi!';$('#resultDetail').textContent=correct?`Bạn nhận ${mine.points||0} điểm.`:`Đáp án đúng: ${q.options[q.correct]}`;if(correct)confetti()}
+function leaderTable(players){const rows=Object.values(players).sort((a,b)=>(b.score||0)-(a.score||0));return `<table class="leader"><thead><tr><th>Hạng</th><th>Người chơi</th><th>Điểm</th></tr></thead><tbody>${rows.map((p,i)=>`<tr><td class="rank">${['🥇','🥈','🥉'][i]||i+1}</td><td>${escapeHtml(p.name)}</td><td><b>${p.score||0}</b></td></tr>`).join('')}</tbody></table>`}
+function showLeaderboard(r,final){clearInterval(timerHandle);$('#editorCard').classList.add('hide');$('#hostGameCard').classList.add('hide');$('#hostLeaderboard').classList.remove('hide');$('#hostLeaderboard h2').textContent=final?'🏆 Kết quả chung cuộc':'Bảng xếp hạng';$('#hostLeaderTable').innerHTML=leaderTable(r.players||{});$('#continueBtn').textContent=final?'Chơi lại':'Câu tiếp theo';if(final)confetti()}
+$('#addQuestionBtn').onclick=()=>openQuestion();
+function openQuestion(id=''){const q=questions[id];$('#dialogTitle').textContent=q?'Sửa câu hỏi':'Thêm câu hỏi';$('#editQuestionId').value=id;$('#questionTextInput').value=q?.text||'';$$('.optionInput').forEach((x,i)=>x.value=q?.options?.[i]||'');$$('[name=correct]')[q?.correct||0].checked=true;$('#questionSeconds').value=String(q?.seconds||20);$('#questionDialog').showModal()}
+$('#saveQuestionBtn').onclick=async e=>{e.preventDefault();const text=$('#questionTextInput').value.trim(),options=$$('.optionInput').map(x=>x.value.trim()),correct=Number($('[name=correct]:checked').value),seconds=Number($('#questionSeconds').value);if(!text||options.some(x=>!x)){alert('Vui lòng nhập câu hỏi và đủ 4 đáp án.');return}const id=$('#editQuestionId').value||randomId('q'),old=questions[id];await db.ref(`rooms/${roomCode}/questions/${id}`).set({id,text,options,correct,seconds,order:old?.order??sortedQuestions().length});$('#questionDialog').close()};
+async function deleteQuestion(id){if(confirm('Xóa câu hỏi này khỏi Firebase?'))await db.ref(`rooms/${roomCode}/questions/${id}`).remove()}
+$('#startGameBtn').onclick=async()=>{if(!sortedQuestions().length){message(els.hostMessage,'Cần ít nhất 1 câu hỏi.');return}await startQuestion(0)};
+async function startQuestion(index){const q=sortedQuestions()[index]?.[1];if(!q){await db.ref(`rooms/${roomCode}`).update({status:'finished',reveal:true});return}await db.ref(`rooms/${roomCode}`).update({status:'question',currentIndex:index,reveal:false,questionStartedAt:firebase.database.ServerValue.TIMESTAMP});}
+async function revealAnswer(){const r=(await db.ref(`rooms/${roomCode}`).once('value')).val(),q=getCurrentQuestion(r);if(!q||r.reveal)return;const answers=r.answers?.[q.id]||{},updates={};Object.entries(answers).forEach(([pid,a])=>{if(a.choice===q.correct){const ratio=Math.max(0,1-Math.min(a.elapsed,q.seconds*1000)/(q.seconds*1000));const points=Math.round(500+500*ratio);updates[`answers/${q.id}/${pid}/points`]=points;updates[`players/${pid}/score`]=(r.players?.[pid]?.score||0)+points}});updates.reveal=true;await db.ref(`rooms/${roomCode}`).update(updates)}
+$('#nextBtn').onclick=async()=>{if(hostAction==='reveal')await revealAnswer();else await db.ref(`rooms/${roomCode}`).update({status:'leaderboard'})};
+$('#continueBtn').onclick=async()=>{if(lastRoom.status==='finished'){await db.ref(`rooms/${roomCode}/answers`).remove();const updates={status:'lobby',currentIndex:-1,reveal:false};Object.keys(lastRoom.players||{}).forEach(id=>updates[`players/${id}/score`]=0);await db.ref(`rooms/${roomCode}`).update(updates)}else await startQuestion((lastRoom.currentIndex||0)+1)};
+$('#copyJoinBtn').onclick=async()=>{const url=`${currentBase()}?db=${encodeURIComponent(dbUrl)}&room=${roomCode}`;await copyText(url,'Đã sao chép link tham gia!')};
+$('#copyCodeBtn').onclick=()=>copyText(roomCode,'Đã sao chép mã phòng!');
+async function copyText(text,msg){try{await navigator.clipboard.writeText(text);message(els.copyMessage,msg,'ok')}catch{prompt('Sao chép nội dung này:',text)}}
+$('#deleteRoomBtn').onclick=async()=>{if(confirm('Xóa toàn bộ phòng và dữ liệu trên Firebase?')){await db.ref('rooms/'+roomCode).remove();exitToLobby()}};
+$('#exitHostBtn').onclick=()=>{if(confirm('Thoát bảng điều khiển? Phòng vẫn còn trên Firebase.'))exitToLobby()};$('#exitPlayerBtn').onclick=async()=>{try{await db.ref(`rooms/${roomCode}/players/${playerId}`).remove()}finally{exitToLobby()}};
+function exitToLobby(){clearInterval(timerHandle);if(roomRef&&roomListener)roomRef.off('value',roomListener);roomRef=roomListener=null;roomCode=role=playerId=playerName='';lastRoom=null;show(els.lobby)}
+function confetti(){const box=$('#confetti'),colors=['#ef4444','#f59e0b','#22c55e','#3b82f6','#8b5cf6','#ec4899'];for(let i=0;i<70;i++){const x=document.createElement('i');x.style.left=Math.random()*100+'vw';x.style.background=colors[i%colors.length];x.style.animationDelay=Math.random()*.7+'s';x.style.transform=`rotate(${Math.random()*360}deg)`;box.appendChild(x);setTimeout(()=>x.remove(),3500)}}
+window.addEventListener('beforeunload',()=>{if(role==='player'&&db&&roomCode&&playerId)db.ref(`rooms/${roomCode}/players/${playerId}`).remove()});
+</script>
+</body>
+</html>
